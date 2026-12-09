@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A12">
+  <meta name="description" content="Uma surpresa de aniversário para Guilhermino.">
+  <title>Parabéns</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-scene="intro">
+  <!-- Música -->
+  <audio id="music" src="./musica.mp3" loop preload="none"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Ativar música" aria-pressed="false"><span aria-hidden="true">♫</span><span id="musicLabel">SOM</span></button>
+  <div class="scene-count" id="sceneCount" aria-live="polite"></div>
+
+  <main id="experience">
+    <!-- Abertura -->
+    <section class="intro-screen" id="introScreen" aria-label="Abertura">
+      <div class="gift-wrap" aria-hidden="true">
+        <span class="gift-flap flap-nw"></span><span class="gift-flap flap-ne"></span>
+        <span class="gift-flap flap-sw"></span><span class="gift-flap flap-se"></span>
+        <span class="gift-ribbon gift-ribbon-horizontal"></span><span class="gift-ribbon gift-ribbon-vertical"></span>
+        <span class="gift-bow"><i></i><i></i><b></b></span>
+      </div>
+      <div class="intro-effects" aria-hidden="true">
+        <div class="intro-burst"></div>
+        <img class="intro-bug intro-bug-a" src="./fotos/capri.png" alt="">
+        <img class="intro-bug intro-bug-b" src="./fotos/capri2.png" alt="">
+        <video class="intro-bug intro-bug-c" src="./fotos/cat.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
+        <img class="intro-bug intro-bug-d" src="./fotos/jane-moto.png" alt="">
+      </div>
+      <button class="present-button" id="openPresent" type="button" aria-label="Abrir o presente"></button>
+    </section>
+
+    <!-- Impressora -->
+    <section class="scene scene-printer is-active" id="scenePrinter" aria-label="Impressora de qualidades" aria-hidden="true">
+      <div class="printer-noise"></div>
+      <h1 class="printer-title">RELATÓRIO DE<br><span>QUALIDADES</span></h1>
+
+      <div class="printer-stage" id="printerStage">
+        <div class="receipt-window" aria-hidden="true">
+          <div class="receipt-track" id="receiptTrack">
+            <div class="receipt-paper">
+              <div class="receipt-content" id="receiptContent">
+                <div class="receipt-heading">RELATÓRIO OFICIAL</div>
+                <img class="receipt-portrait" src="./fotos/guilherme-rosto.png" alt="Guilherme">
+                <div>SUJEITO: GUILHERMINO</div>
+                <div>DATA: 11/12</div>
+                <div class="receipt-divider">----------------</div>
+                <!-- Qualidades iniciais -->
+                <div class="receipt-quality-static"><span>QUALIDADE 0001: Confiável</span><span class="receipt-quality-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <div class="receipt-quality-static"><span>QUALIDADE 0002: Inteligente</span><span class="receipt-quality-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <div class="receipt-quality-static"><span>QUALIDADE 0003: Freaky</span><span class="receipt-quality-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <div class="receipt-counter" id="receiptCounter" aria-live="polite">QUANTIDADE DE QUALIDADES: 0000</div>
+              </div>
+              <div class="receipt-speed-lines" id="receiptSpeedLines"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="printer-hardware" id="printerHardware">
+          <div class="printer-topline"></div>
+          <div class="printer-slot"><i></i><b></b><i></i></div>
+          <div class="printer-display" id="printerDisplay">PRONTO</div>
+          <div class="printer-controls"><i class="printer-screw"></i><i class="printer-led" id="printerLed"></i><i class="printer-screw"></i></div>
+          <div class="printer-seam"></div>
+          <div class="printer-base"></div>
+        </div>
+      </div>
+
+      <button class="print-button" id="printButton" type="button">IMPRIMIR RELATÓRIO</button>
+      <button class="printer-next hidden" id="printerNext" type="button">CONTINUAR PARA O BOLO <span aria-hidden="true">→</span></button>
+      <canvas class="printer-fx" id="printerFx" aria-hidden="true"></canvas>
+      <div class="printer-glitch" id="printerGlitch" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- Bolo -->
+    <section class="scene scene-cake" id="sceneCake" aria-label="Bolo de aniversário" aria-hidden="true">
+      <div class="cake-stripe"></div>
+      <h2 class="scene-title cake-title">SOPRE<br><em>AS VELAS</em></h2>
+      <p class="cake-instruction" id="cakeInstruction">Ative o microfone e sopre no celular.<br><span>Ou toque nas chamas, uma a uma.</span></p>
+      <div class="cake-wrap" id="cakeWrap">
+        <img class="cake-image" src="./fotos/bolo-fuba.png" alt="Bolo de fubá" draggable="false">
+        <div class="candles" id="candles">
+          <button class="candle" aria-label="Apagar vela 1" type="button"><i class="flame"></i><i class="wick"></i><i class="candle-body"></i></button>
+          <button class="candle" aria-label="Apagar vela 2" type="button"><i class="flame"></i><i class="wick"></i><i class="candle-body"></i></button>
+          <button class="candle" aria-label="Apagar vela 3" type="button"><i class="flame"></i><i class="wick"></i><i class="candle-body"></i></button>
+          <button class="candle" aria-label="Apagar vela 4" type="button"><i class="flame"></i><i class="wick"></i><i class="candle-body"></i></button>
+          <button class="candle" aria-label="Apagar vela 5" type="button"><i class="flame"></i><i class="wick"></i><i class="candle-body"></i></button>
+        </div>
+      </div>
+      <button class="mic-button" id="micButton" type="button">ATIVAR MICROFONE <span>↗</span></button>
+      <div class="party-meter" id="partyMeter"><div class="meter-label"><span>POTÊNCIA DO SOPRO</span><span class="meter-mode hidden" id="meterMode">OVERDRIVE</span><span id="meterPercent">0%</span></div><div class="meter-rail"><div class="meter-fill" id="meterFill"></div><i class="meter-limit"></i></div><div class="cyber-warning" id="cyberWarning">RISCO DE CIBERPSICOSE</div></div>
+      <button class="next-button hidden" id="toPhotos" type="button">ABRIR ARQUIVO DE MEMÓRIAS <span>→</span></button>
+      <canvas class="spark-canvas" id="sparkCanvas" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- Memórias -->
+    <section class="scene scene-photos" id="scenePhotos" aria-label="Memórias de Guilhermino" aria-hidden="true">
+      <h2 class="scene-title memory-title">MEMÓRIAS EM CACHE</h2>
+      <div class="file-browser" aria-label="Explorador de arquivos de memória">
+        <div class="file-browser-top"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>MEMORY_EXPLORER.exe</span></div>
+        <div class="file-path"><b>LOCAL://</b><span>MEMÓRIAS</span><span>/ GUILHERMINO</span></div>
+        <div class="file-toolbar"><span>ARQUIVOS RECUPERADOS</span><span id="fileCount">05 ITENS</span></div>
+        <div class="photo-stack" id="photoStack" aria-live="polite"><!-- Fotos via script.js -->
+        </div>
+        <div class="file-grid" id="memoryFileGrid" aria-label="Arquivos nesta pasta">
+          <div class="file-chip" data-file-index="4"><span>JPG</span><b>MEM_005</b></div>
+          <div class="file-chip" data-file-index="3"><span>JPG</span><b>MEM_004</b></div>
+          <div class="file-chip" data-file-index="2"><span>JPG</span><b>MEM_003</b></div>
+          <div class="file-chip" data-file-index="1"><span>JPG</span><b>MEM_002</b></div>
+          <div class="file-chip" data-file-index="0"><span>JPG</span><b>MEM_001</b></div>
+        </div>
+        <div class="file-browser-foot"><span>ARRASTE O ARQUIVO PARA ABRIR O PRÓXIMO</span><span id="fileSelection">SELECIONE UM ARQUIVO</span></div>
+      </div>
+      <div class="loading-memory" id="loadingMemory">CARREGANDO MEMÓRIA<span>...</span></div>
+      <button class="next-button hidden" id="toFinal" type="button">CONTINUAR <span>→</span></button>
+      <canvas class="memory-glitch" id="memoryGlitch" aria-hidden="true"></canvas>
+      <img class="capri-bug capri-bug-a" src="./fotos/capri.png" alt="" aria-hidden="true">
+      <img class="capri-bug capri-bug-b" src="./fotos/capri2.png" alt="" aria-hidden="true">
+      <img class="capri-bug capri-bug-c" src="./fotos/passaro-estranho.png" alt="" aria-hidden="true">
+      <img class="capri-bug capri-bug-d" src="./fotos/jane-moto.png" alt="" aria-hidden="true">
+    </section>
+
+    <!-- Final -->
+    <section class="scene scene-final" id="sceneFinal" aria-label="Mensagem final" aria-hidden="true">
+      <div class="final-diagonal" id="finalDiagonal"></div>
+      <div class="final-message-wrap"><p class="final-message" id="finalMessage" data-text="Parabéns, Guilhermino! Que este novo ciclo traga boas histórias, risadas e momentos especiais com quem você gosta. Aproveite muito o seu dia — estamos todos torcendo por você!">Parabéns, Guilhermino! Que este novo ciclo traga boas histórias, risadas e momentos especiais com quem você gosta. Aproveite muito o seu dia — estamos todos torcendo por você!</p></div>
+      <div class="final-title-wrap">
+        <h2 class="final-title"><span class="slam-word">FELIZ</span><span class="slam-word">ANIVERSÁRIO,</span><span class="slam-word slam-name">GUILHERMINO</span></h2>
+      </div>
+      <div class="final-glitch-line" id="finalGlitchLine" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

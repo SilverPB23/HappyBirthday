@@ -1,0 +1,2 @@
+Fotos das memórias em cache.
+Para trocar a ordem ou os arquivos, edite photoRecords em ../script.js.
