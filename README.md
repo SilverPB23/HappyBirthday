@@ -1,4 +1,4 @@
-[https://silverpb23.github.io/HappyBirthday/](url)
+[https://silverpb23.github.io/HappyBirthday/]((https://silverpb23.github.io/HappyBirthday/))
 
 ```bash
 python -m http.server 8000
