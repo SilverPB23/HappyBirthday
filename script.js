@@ -718,7 +718,7 @@ const TIMING = {
     return new Promise(resolve => {
       const draw = now => {
         const progress = Math.min(1, (now - start) / (duration * 1000)); const stable = Math.floor(progress * finalText.length);
-        element.textContent = [...finalText].map((ch, i) => i < stable || ch === ' ' || ch === '[' || ch === ']' || ch === ':' ? ch : chars[Math.floor(Math.random() * chars.length)]).join('');
+        element.textContent = [...finalText].map((ch, i) => i < stable || ch === ' ' || ch === '\n' || ch === '[' || ch === ']' || ch === ':' ? ch : chars[Math.floor(Math.random() * chars.length)]).join('');
         if (progress < 1) requestAnimationFrame(draw); else { element.textContent = finalText; resolve(); }
       };
       requestAnimationFrame(draw);
@@ -733,13 +733,24 @@ const TIMING = {
       if (natural > width) word.style.fontSize = `${base * width / natural}px`;
     });
   }
+  function fitFinalMessage() {
+    const wrap = document.querySelector('.final-message-wrap');
+    const message = document.getElementById('finalMessage');
+    if (!wrap || !message || !wrap.clientHeight) return;
+    let size = 15;
+    message.style.fontSize = `${size}px`;
+    while (message.scrollHeight > wrap.clientHeight && size > 9) {
+      size -= .5;
+      message.style.fontSize = `${size}px`;
+    }
+  }
   function decodeFinalMessage() {
     if (finalDecoded) return; finalDecoded = true;
     const scene = document.getElementById('sceneFinal'); const diagonal = document.getElementById('finalDiagonal');
     const messageWrap = document.querySelector('.final-message-wrap'); const message = document.getElementById('finalMessage');
     const title = document.querySelector('.final-title-wrap'); const words = [...document.querySelectorAll('.slam-word')];
     const glitch = document.getElementById('finalGlitchLine');
-    fitFinalTitle(); scene.style.backgroundColor = '#0A0A12'; messageWrap.style.opacity = '0'; title.style.opacity = '0'; glitch.style.opacity = '0'; diagonal.style.display = 'block';
+    fitFinalTitle(); fitFinalMessage(); scene.style.backgroundColor = '#0A0A12'; messageWrap.style.opacity = '0'; title.style.opacity = '0'; glitch.style.opacity = '0'; diagonal.style.display = 'block';
     if (!gsap || reduceMotion) {
       scene.style.backgroundColor = 'var(--yellow)'; diagonal.style.opacity = '0'; messageWrap.style.opacity = '1'; title.style.opacity = '1';
       scramble(message, message.dataset.text, 0); return;
@@ -782,10 +793,10 @@ const TIMING = {
     resizeCanvas(printerFx, printerFxContext);
     const canvas = document.getElementById('sparkCanvas'); resizeCanvas(canvas, canvas.getContext('2d'));
     const memory = document.getElementById('memoryGlitch'); resizeCanvas(memory, memory.getContext('2d'));
-    fitFinalTitle();
+    fitFinalTitle(); fitFinalMessage();
   });
   window.addEventListener('pagehide', stopMic);
-  document.fonts?.ready.then(fitFinalTitle);
+  document.fonts?.ready.then(() => { fitFinalTitle(); fitFinalMessage(); });
   resetPrinter(); printerHardware.classList.add('printer-idle');
   sceneCount.textContent = scenesNames[0];
   document.body.dataset.scene = 'intro';
