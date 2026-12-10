@@ -46,7 +46,7 @@ body[data-scene="intro"] .music-toggle,body[data-scene="intro"] .scene-count{vis
 .intro-screen.is-glitching .flap-sw{--fx:-112%;--fy:118%;--fr:15deg;--fx-small:-7vw;--fy-small:7vh;--fx-mid:-30vw;--fy-mid:30vh}.intro-screen.is-glitching .flap-se{--fx:112%;--fy:118%;--fr:-15deg;--fx-small:7vw;--fy-small:7vh;--fx-mid:30vw;--fy-mid:30vh}
 .intro-screen.is-glitching .gift-ribbon-horizontal{transform:translateY(-50%) scaleX(0);opacity:0;transition:transform .42s cubic-bezier(.18,.72,.2,1) .3s,opacity .3s ease .42s}
 .intro-screen.is-glitching .gift-ribbon-vertical{transform:translateX(-50%) scaleY(0);opacity:0;transition:transform .42s cubic-bezier(.18,.72,.2,1) .3s,opacity .3s ease .42s}
-.intro-screen.is-glitching .gift-bow{transform:translate(-50%,-50%) translateY(-68px) rotate(30deg) scale(1.22);transition:transform .58s cubic-bezier(.15,.8,.2,1)}
+.intro-screen.is-glitching .gift-bow{transform:translate(-50%,-50%) translateY(-68px) rotate(30deg) scale(1.22);opacity:0;transition:transform .38s cubic-bezier(.15,.8,.2,1),opacity .22s ease .18s}
 .intro-screen.is-glitching .intro-burst{animation:intro-burst-tear 4.8s steps(5) .12s both}
 .intro-screen.is-glitching .intro-bug{visibility:visible;animation:intro-bug-tear 1s steps(3) both}
 .intro-screen.is-glitching .intro-bug-a{animation-delay:.12s}.intro-screen.is-glitching .intro-bug-b{animation-delay:.83s}
